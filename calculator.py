@@ -1,3 +1,26 @@
+##class Calculator:
+##    def add(self, a: float, b: float) -> float:
+##        """Возвращает сумму двух чисел."""
+##        return a + b
+##
+##    def subtract(self, a: float, b: float) -> float:
+##        """Возвращает разность двух чисел (a - b)."""
+##        # БАГ: неверный порядок вычитания
+##        return b - a
+##
+##    def multiply(self, a: float, b: float) -> float:
+##        """Возвращает произведение двух чисел."""
+##        # БАГ: захардкоженный результат
+##        return 4.0
+##
+##    def divide(self, a: float, b: float) -> float:
+##        """Возвращает частное от деления a на b.
+##        При делении на ноль должен выбрасывать ValueError.
+##        """
+##        # БАГ: вместо исключения возвращает 0
+##        if b == 0:
+##            return 0.0
+##        return a / b
 class Calculator:
     def add(self, a: float, b: float) -> float:
         """Возвращает сумму двух чисел."""
@@ -5,19 +28,16 @@ class Calculator:
 
     def subtract(self, a: float, b: float) -> float:
         """Возвращает разность двух чисел (a - b)."""
-        # БАГ: неверный порядок вычитания
-        return b - a
+        return a - b
 
     def multiply(self, a: float, b: float) -> float:
         """Возвращает произведение двух чисел."""
-        # БАГ: захардкоженный результат
-        return 4.0
+        return a * b
 
     def divide(self, a: float, b: float) -> float:
         """Возвращает частное от деления a на b.
-        При делении на ноль должен выбрасывать ValueError.
+        При делении на ноль выбрасывает ValueError.
         """
-        # БАГ: вместо исключения возвращает 0
         if b == 0:
-            return 0.0
+            raise ValueError("Деление на ноль невозможно")
         return a / b

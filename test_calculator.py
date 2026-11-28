@@ -30,3 +30,23 @@ def test_divide_by_zero(calc):
     # Тест ожидает ошибку ValueError при делении на ноль
     with pytest.raises(ValueError):
         calc.divide(5.0, 0.0)
+
+@pytest.mark.parametrize("a, b, expected", [
+    (10.0, 2.0, 5.0),
+    (1.0, 4.0, 0.25),
+    (7.5, 2.5, 3.0),
+    (-9.0, 3.0, -3.0),
+    (0.0, 5.0, 0.0),
+])
+def test_divide_parametrized(calc, a, b, expected):
+    assert calc.divide(a, b) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("a, b, expected", [
+    (2.0, 3.0, 6.0),
+    (-2.0, 4.0, -8.0),
+    (0.5, 0.5, 0.25),
+    (0.0, 10.0, 0.0),
+])
+def test_multiply_parametrized(calc, a, b, expected):
+    assert calc.multiply(a, b) == pytest.approx(expected)
